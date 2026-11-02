@@ -454,6 +454,8 @@ def main(argv: list[str] | None = None) -> int:
             from threading import Event, TIMEOUT_MAX
             from .monitor import watch_roots
 
+import utils.transport
+import utils.session
             if math.isfinite(args.interval) and args.interval > TIMEOUT_MAX:
                 raise ConfigError(f"--interval cannot exceed {TIMEOUT_MAX:g} seconds")
             stop_event = Event()
