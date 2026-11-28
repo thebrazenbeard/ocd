@@ -237,10 +237,10 @@ Optional [observe-only startup templates](packaging/README.md) can launch the po
 
 For the component boundaries and security design, read [Architecture](docs/ARCHITECTURE.md); for what has actually been tested, read [Qualification](docs/QUALIFICATION.md); for the unfinished installed/cloud product, read [Product vision and delivery milestones](docs/PRODUCT_VISION.md).
 
-The repository previously contained a disguised executable invoked by a VS Code startup task; the task and payload were removed in a security fix. Do not run copies from old revisions. See [Qualification](docs/QUALIFICATION.md#repository-startup-security-note) for the scope of that finding.
+An earlier source-only repair removed one concealed editor-loader path but did not eliminate every startup route. At inspected `main@2040b5b33693891ebd56e31fa0fc94b9a135d112`, a hidden VS Code `folderOpen` task still launched Node against `.vscode/inq`; automatic tasks were enabled, and settings contained a second embedded `folderOpen` task. Do not open that revision in VS Code or execute the payload.
 
-## Editor startup containment — tracked source (2026-11-20)
+## Editor startup containment — tracked source
 
-The tracked `main` source formerly contained a concealed VS Code `folderOpen` task invoking obfuscated `.vscode/ini` through Node. The task list is now empty, `task.allowAutomaticTasks` is explicitly `"off"`, and the obfuscated file is removed from this source tree. Historical Git source remains for investigation.
+This revision restores the independently inspected safe workspace task/settings configuration, removes the known obfuscated `.vscode/inq` payload, and adds a dependency-free source guard plus synthetic regression cases. The guard rejects `folderOpen` tasks (including nested overrides and workspace files), automatic-task enablement, embedded settings tasks, known concealed `.vscode/ini`/`.vscode/inq` payload names, and unapproved disguised font assets.
 
-**Limits:** This is source-only containment, not proof that older checkouts, editor extensions, user/global settings, local credentials, or any previous host execution are safe. Do not execute historical suspect assets.
+**Limits:** These are tracked-source checks, not workstation forensics or remediation. They do not establish whether the task ran previously, whether extensions or user/global settings are safe, or whether older local clones were affected. Do not execute historical suspect assets; update old checkouts to a corrected revision before opening them in an editor.
