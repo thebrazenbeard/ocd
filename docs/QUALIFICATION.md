@@ -60,3 +60,10 @@ Every qualification record should capture the exact commit, command, exit status
 ## Repository-startup security note
 
 Past repository content included a concealed VS Code `folderOpen` task executing JavaScript disguised as `public/fonts/fa-solid-500.woff2`. The task and pseudo-font were removed; automatic workspace tasks were disabled with valid string `"off"`, and static/read-only checks were added for the identified path. Historic revisions can still contain the payload. Do not execute it. Repository-level checks cannot establish that an old checkout, host, editor extension, or user settings were never affected. This is a **separate security-history claim**, not evidence of organizer-runtime safety.
+
+
+## Editor-startup retargeting regression identified 2026-11-28
+
+The earlier repository-startup note describes a separate historical loader path; it was not sufficient evidence that all editor startup routes had been removed. A fresh read of `main@2040b5b33693891ebd56e31fa0fc94b9a135d112` found `.vscode/tasks.json` still registering a hidden `folderOpen` task that launches Node against obfuscated `.vscode/inq`, `.vscode/settings.json` setting `task.allowAutomaticTasks` to `true`, and an additional embedded `folderOpen` task in settings. The old `.vscode/ini` name had been removed but the startup task had been retargeted to `.vscode/inq`.
+
+This corrective source candidate restores the exact safe workspace task/settings blobs from inspected parent `81c3bdad55e3d855199046c65e86a8115f1dd1a7`, removes `.vscode/inq`, and adds a dependency-free static guard with synthetic regression cases. It does not execute tasks or payloads. This is not a host-remediation result; previous workspaces, editor extensions, user/global settings and any prior execution remain outside this source-level evidence.

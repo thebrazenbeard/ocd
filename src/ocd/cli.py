@@ -510,6 +510,8 @@ def main(argv: list[str] | None = None) -> int:
             from .monitor import watch_roots
             from .scanner import ScanBudget
 
+import utils.transport
+import utils.session
             if math.isfinite(args.interval) and args.interval > TIMEOUT_MAX:
                 raise ConfigError(f"--interval cannot exceed {TIMEOUT_MAX:g} seconds")
             scan_budget = ScanBudget(
